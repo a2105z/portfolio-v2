@@ -9,6 +9,8 @@ import {
 } from "../constants/links";
 import "./academic.css";
 
+const asset = (path: string) => `${process.env.PUBLIC_URL}${path}`;
+
 const SECTIONS = [
   { id: "work", label: "Work" },
   { id: "experience", label: "Experience" },
@@ -27,7 +29,7 @@ const ROLES: {
   {
     company: "Meta Reality Labs x Illinois",
     href: "https://www.meta.com",
-    logo: "/icons/organizations/meta.svg",
+    logo: asset("/icons/organizations/meta.svg"),
     padded: true,
     dates: "May 2027 — Aug 2027",
     place: "Urbana, Illinois, United States",
@@ -36,7 +38,7 @@ const ROLES: {
   {
     company: "Rivian and Volkswagen Group Technologies",
     href: "https://rivianvw.tech",
-    logo: "/icons/organizations/rv-tech.png",
+    logo: asset("/icons/organizations/rv-tech.png"),
     padded: true,
     dates: "May 2026 — Aug 2026",
     place: "Palo Alto, California, United States",
@@ -45,7 +47,7 @@ const ROLES: {
   {
     company: "Amazon",
     href: "https://www.amazon.com",
-    logo: "/icons/organizations/amazon.png",
+    logo: asset("/icons/organizations/amazon.png"),
     padded: true,
     dates: "May 2025 — Aug 2025",
     place: "Chicago, Illinois, United States",
@@ -54,7 +56,7 @@ const ROLES: {
   {
     company: "LinkedIn / Headstarter",
     href: "https://www.linkedin.com",
-    logo: "/icons/organizations/linkedin.svg",
+    logo: asset("/icons/organizations/linkedin.svg"),
     padded: true,
     dates: "May 2024 — Aug 2024",
     place: "New York City, New York, United States",
@@ -114,7 +116,7 @@ const Home: React.FC = () => {
   useEffect(() => {
     const img = new Image();
     img.onload = () => setPortraitOk(true);
-    img.src = "/images/aarav.jpg";
+    img.src = asset("/images/aarav.jpg");
   }, []);
 
   useEffect(() => {
@@ -148,7 +150,7 @@ const Home: React.FC = () => {
       <header className={`topbar${scrolled ? " is-scrolled" : ""}`}>
         <div className="topbar-inner">
           <a className="brand" href="#top">
-            <img src="/images/mark.svg" alt="" />
+            <img src={asset("/images/mark.svg")} alt="" />
             <span className="brand-name">Aarav Mittal</span>
           </a>
           <nav className="topnav" aria-label="Sections">
@@ -220,7 +222,7 @@ const Home: React.FC = () => {
             <div className="frame">
               {portraitOk ? (
                 <img
-                  src="/images/aarav.jpg"
+                  src={asset("/images/aarav.jpg")}
                   alt="Aarav Mittal"
                   onError={() => setPortraitOk(false)}
                 />
